@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sandipan Paul — Full Stack Developer &amp; Creator</title>
+  <meta name="description" content="Sandipan Paul’s portfolio of interactive websites, AI projects, music and games. Explore Krishiveda, ThoughtFlow, QuestionFlow and AAX Music.">
+  <meta name="theme-color" content="#08080e">
+  <link rel="icon" href="assets/sp.svg">
+  <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/sandipan.webp" as="image">
+  <script>try { if (localStorage.getItem('sp-theme') === 'light') document.documentElement.dataset.theme='light' } catch {}</script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scene.js"></script>
+  <script defer src="portfolio.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v2.6M12 20.4V23M1 12h2.6M20.4 12H23M4.2 4.2l1.9 1.9m11.8 11.8 1.9 1.9m0-15.6-1.9 1.9M6.1 17.9l-1.9 1.9"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.1A9 9 0 0 1 9.9 3.3 9 9 0 1 0 20.7 14z"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M21 11.6c0 4.8-4 8.3-9 8.3-1.6 0-2.3-.2-3.5-.6L3 21l1.3-5A8 8 0 0 1 3 11.6C3 6.9 7 3 12 3s9 3.8 9 8.6Z"/><path stroke-width="2.4" d="M8.5 11.6h.01m3.5 0h.01m3.5 0h.01"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.25.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.5-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.64 1.22 3.28.93.1-.72.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.1 1.16a10.7 10.7 0 0 1 5.64 0c2.15-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.11 2.99a4.4 4.4 0 0 1 1.16 3.03c0 4.32-2.63 5.27-5.14 5.55.41.35.77 1.04.77 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 1Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4 2h16c1.2 0 2 .8 2 2v16c0 1.2-.8 2-2 2H4c-1.2 0-2-.8-2-2V4c0-1.2.8-2 2-2Zm1.2 7.5v9.3h3V9.5zM5 6.6a1.7 1.7 0 1 0 3.4 0A1.7 1.7 0 1 0 5 6.6Zm5.3 2.9v9.3h3V14c0-2.6 3.1-2.8 3.1 0v4.8h3V13c0-4.6-4.8-4.4-6.2-2.2V9.5z"/></symbol>
+    <symbol id="instagram" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke-width="2.1"/><circle cx="12" cy="12" r="4.5" stroke-width="2.1"/><circle cx="18" cy="6" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="youtube" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1.1 7.3q.3-2.5 3-2.9a65 65 0 0 1 15.8 0q2.6.3 3 2.9a38 38 0 0 1 0 9.4q-.4 2.5-3 2.9a65 65 0 0 1-15.8 0q-2.6-.4-3-2.9a38 38 0 0 1 0-9.4zm8.8.9v7.6l6.4-3.8z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8c0 1.5.8 2.5 2 2.5"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M4 5h.2M4 12h.2M4 19h.2M9 5h12M9 12h12M9 19h12"/></symbol>
+  </svg>
+
+  <header>
+    <a class="brand" href="#home" aria-label="Sandipan Paul, home"><img src="assets/sp.svg" width="66" height="40" alt="SP"></a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#music">Music</a>
+      <a href="#gaming">Gaming</a>
+    </nav>
+    <div class="tools">
+      <button class="theme round" aria-label="Switch to light mode"><svg class="icon"><use href="#sun"/></svg></button>
+      <button class="btn talk" data-open="contact">Let’s talk <svg class="icon"><use href="#chat"/></svg></button>
+      <button class="menu round" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><svg class="icon" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <div class="aura"></div>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <section id="home" aria-label="Home">
+        <h1>Sandipan Paul</h1>
+        <div class="intro">
+          <p class="role">Full Stack Developer</p>
+          <p class="interests">UI/UX Designer <i>·</i> Music Creator <i>·</i> Gamer</p>
+          <div class="socials">
+            <a href="https://github.com/snadiok4923A" aria-label="GitHub" title="GitHub"><svg class="icon"><use href="#github"/></svg></a>
+            <a href="https://www.linkedin.com/in/sandipan-paul-345ab3280/" aria-label="LinkedIn" title="LinkedIn"><svg class="icon"><use href="#linkedin"/></svg></a>
+            <a href="https://www.instagram.com/aax0st" aria-label="Instagram" title="Instagram"><svg class="icon"><use href="#instagram"/></svg></a>
+            <a href="https://www.youtube.com/@AAXMUSIC-y5i" aria-label="AAX Music on YouTube" title="AAX Music"><svg class="icon"><use href="#youtube"/></svg></a>
+          </div>
+        </div>
+        <a class="explore" href="#about" aria-label="Scroll to explore">
+          <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+            <defs><path id="orbit" d="M60,60m-46,0a46,46 0 1,1 92,0a46,46 0 1,1 -92,0"/></defs>
+            <text><textPath href="#orbit" textLength="288">SCROLL TO EXPLORE ✦ SCROLL TO EXPLORE ✦ </textPath></text>
+          </svg>
+          <span class="mouse"></span>
+        </a>
+      </section>
+
+      <div id="actor" role="img" aria-label="3D portrait of Sandipan Paul">
+        <img id="portrait" src="assets/sandipan.webp" alt="" fetchpriority="high">
+        <canvas id="model"></canvas>
+      </div>
+      <canvas id="particles" aria-hidden="true"></canvas>
+
+      <section id="about" inert aria-labelledby="about-title">
+        <div class="bio">
+          <p class="kicker">About me</p>
+          <h2 id="about-title">Hi, I’m <em>Sandipan.</em></h2>
+          <p>I’m a full stack developer and UI/UX designer from West Bengal, India. I study Information Technology at the College of Engineering and Management, Kolaghat.</p>
+          <p>I build interactive websites with React and Three.js. My projects range from a 3D journey through a rice plant to tools that turn study material into connected notes.</p>
+          <p>I also work with Python and machine learning, edit photos and videos, and make music as AAX.</p>
+          <a class="btn" href="#work">Explore my work</a>
+        </div>
+      </section>
+
+      <div id="showcase">
+        <div class="track">
+          <section class="slide" id="work" aria-labelledby="work-title" inert>
+            <div class="slide-heading">
+              <h2 id="work-title">Websites<em>.</em></h2>
+              <button class="btn outline" data-open="archive"><svg class="icon"><use href="#list"/></svg> All projects</button>
+            </div>
+            <div class="featured"></div>
+          </section>
+          <section class="slide" id="music" aria-labelledby="music-title" inert>
+            <h2 id="music-title">Music &amp; socials<em>.</em></h2>
+            <div class="feature">
+              <div class="art headphones" role="img" aria-label="Silver headphones surrounded by violet light"></div>
+              <div class="feature-copy">
+                <p class="kicker">AAX Music</p>
+                <h3>Behind the tracks</h3>
+                <p>I produce music and edit visuals for my channels. My player brings together quiet tracks like <em>Shanti</em> and <em>Sukoon</em>, techno, and releases from YouTube.</p>
+                <div class="links">
+                  <a class="btn" href="https://www.youtube.com/@AAXMUSIC-y5i"><svg class="icon"><use href="#youtube"/></svg>YouTube</a>
+                  <a class="btn outline" href="https://www.instagram.com/aax0st"><svg class="icon"><use href="#instagram"/></svg>@aax0st</a>
+                </div>
+                <a class="under" href="https://snadiok4923a.github.io/AAX-Music/">Open AAX Music player</a>
+              </div>
+            </div>
+          </section>
+          <section class="slide" id="gaming" aria-labelledby="gaming-title" inert>
+            <h2 id="gaming-title">Gaming<em>.</em></h2>
+            <div class="feature">
+              <div class="art controller" role="img" aria-label="White game controller with electric blue streaks"></div>
+              <div class="feature-copy">
+                <p class="kicker">AAX Gaming</p>
+                <h3>Find me in-game</h3>
+                <p>I play eFootball and Free Fire, share gameplay on YouTube and build games of my own.</p>
+                <div class="handles">
+                  <button data-copy="ASAA-781-940-033" aria-label="Copy eFootball ID">eFootball <span>ASAA-781-940-033</span><svg class="icon"><use href="#copy"/></svg></button>
+                  <button data-copy="1981196538" aria-label="Copy Free Fire ID">Free Fire <span>1981196538</span><svg class="icon"><use href="#copy"/></svg></button>
+                </div>
+                <div class="links"><a class="btn" href="https://www.youtube.com/@Ax81347"><svg class="icon"><use href="#youtube"/></svg>AAX Gaming</a><button class="under" data-open="archive" data-category="Games">Games I built</button></div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <nav class="pager" aria-label="Portfolio sections">
+          <a href="#work">Websites</a><a href="#music">Music &amp; socials</a><a href="#gaming">Gaming</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <button class="close round" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+    <p class="kicker">Get in touch</p>
+    <h2 id="contact-title">Let’s talk<em>.</em></h2>
+    <div class="mail"><a href="mailto:sandipanpaul489@gmail.com">sandipanpaul489@gmail.com</a><button aria-label="Copy email" class="round" data-copy="sandipanpaul489@gmail.com"><svg class="icon"><use href="#copy"/></svg></button></div>
+    <div class="contact-links">
+      <a href="https://github.com/snadiok4923A">GitHub</a>
+      <a href="https://www.linkedin.com/in/sandipan-paul-345ab3280/">LinkedIn</a>
+      <a href="https://www.instagram.com/aax0st">Instagram</a>
+      <a href="https://www.youtube.com/@AAXMUSIC-y5i">AAX Music</a>
+      <a href="https://www.youtube.com/@Ax81347">AAX Gaming</a>
+    </div>
+  </dialog>
+  <dialog id="archive" aria-labelledby="archive-title">
+    <button class="close round" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="archive-title">All projects<em>.</em></h2>
+    <input type="search" aria-label="Search projects" placeholder="Search projects or technologies">
+    <div class="filters" role="group" aria-label="Filter projects"><button>All</button><button>Websites</button><button>Tools</button><button>Games</button></div>
+    <div class="results" aria-live="polite"></div>
+  </dialog>
+  <div class="notice" role="status"></div>
+  <noscript>Enable JavaScript for the interactive portfolio. <a href="https://github.com/snadiok4923A">View my GitHub</a> or <a href="mailto:sandipanpaul489@gmail.com">email me</a>.</noscript>
+</body>
+</html>
