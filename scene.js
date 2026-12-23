@@ -16,7 +16,7 @@ function createFracture(profile,W,H) {
   for(let y=0;y<H;y++){
     for(let x=160;x<626;x++){
       const i=y*W+x
-      const dx=x-281,dy=y-410
+      const dx=x-248,dy=y-405
       const radius=sqrt(1.24*dx*dx+.72*dy*dy)
       const grain=noise(x,y,13)*34+noise(x,y,6)*31+noise(x,y,3)*22
       const wave=sin(x*.061+y*.026)*10+sin(y*.054-x*.032)*10
@@ -221,8 +221,8 @@ window.createScene=function(){
       let dx=0,dy=0
       if(turn>0)reset()
       if(!reduce&&pointer&&now-pointer.time<660&&!document.querySelector('dialog[open]')){
-        dx=Math.tanh((pointer.x-x)/size*1.8)*5.8
-        dy=Math.tanh((pointer.y-y-size*.25)/size*2)*2.75
+        dx=Math.tanh((pointer.x-x-size*.024)/size*1.8)*4.6
+        dy=Math.tanh((pointer.y-y-size*.226)/size*2)*1.85
       }
       const ease=turn||reduce?1:1-Math.exp(-dt/78)
       lookX=mix(lookX,dx,ease);lookY=mix(lookY,dy,ease)

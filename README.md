@@ -31,7 +31,7 @@ There is no npm install, build step, database or API key. For hosting, serve the
 
 ## How the animation works
 
-The waist-up character uses two stylized views fitted to a 3D surface made of horizontal rings. A software renderer projects and depth-tests the rings onto Canvas. The head turns from facing the camera to a right profile, while the torso starts at an angle. This is a view-specific portrait for a quarter turn. It has no full-body rig or back view. Replacing the textures also requires recalibrating the cross-sections and eye coordinates. No source selfies are included.
+The waist-up character uses two detailed portrait textures fitted to a 3D surface made of horizontal rings. A software renderer projects and depth-tests the rings onto Canvas. As the character rotates, the renderer uses the surface normals to shift highlights across skin, hair and leather. The head turns from facing the camera to a right profile, while the torso starts at an angle. This is a view-specific portrait for a quarter turn. It has no full-body rig or back view. Replacing the textures also requires recalibrating the cross-sections and eye coordinates. No source selfies are included.
 
 The 300 scroll positions are inspired by [CANVAS-CODE](https://github.com/aadilkhan08/CANVAS-CODE). Frames are drawn locally as you scroll. The page eases toward the current scroll position for about 150 ms. The home pose tracks pointer movement with the pupils, then returns to centre. Hover and touch preserve the normal expression. In profile only the hair moves at rest.
 
