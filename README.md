@@ -1,30 +1,41 @@
 # Sandipan Paul
 
-An interactive portfolio for web development, design, music and gaming. The site runs as static HTML, CSS and JavaScript. It uses relative URLs and includes its fonts, textures and graphics.
+An interactive portfolio of websites, design, music and games. Static HTML, CSS and JavaScript. All artwork, type and animation code live in this repository.
 
-## Run locally
+## Get the files and open the site
 
-From the repository root, start a local server.
+On Windows with Git and Python 3 installed, open PowerShell in the folder where you want the project.
 
-```sh
-python -m http.server 8080
+```powershell
+git clone https://github.com/snadiok4923A/Super_Portfolio.git
+Set-Location Super_Portfolio
+py preview.py
 ```
 
-Open [localhost:8080](http://localhost:8080). Serving the files over HTTP lets the browser read the portrait texture for rendering and pointer hit testing. No build, database, API key or package installation is required. The root is ready to serve from GitHub Pages.
+If you already cloned it, run `git pull --ff-only` and then `py preview.py` in the existing project folder. To edit in VS Code, open that folder. You can also [download the ZIP](https://github.com/snadiok4923A/Super_Portfolio/archive/refs/heads/main.zip) and extract it first.
+
+The preview opens a local address in your browser. Keep the terminal open until you are done. Press Ctrl+C to stop. On macOS or Linux use `python3 preview.py`. VS Code Live Server also works. Opening index.html directly can prevent the browser from reading pixels for animation.
+
+There is no npm install, build step, database or API key. For hosting, serve the root index.html, style.css, three JavaScript files and assets/ together. The Python helper is for local use only.
 
 ## What to edit
 
 | File | Contents |
 | --- | --- |
 | `index.html` | About text, contact links, navigation, music and gaming details |
-| `portfolio.js` | Project catalogue, filters, links, responsive scene positioning and scroll timing |
-| `scene.js` | 3D portrait geometry, materials, interaction, software renderer, atmosphere and cube |
+| `portfolio.js` | Project catalogue, filters, responsive scene positioning, scroll frames and chapter timing |
+| `avatar.js` | Depth reconstruction, camera calibration, pupil tracking, hair and outfit materials |
+| `scene.js` | Canvas rendering, shoulder fracture, flying shards and rotating cube |
 | `style.css` | Layout, dark and light themes, breakpoints and motion preferences |
-| `assets/` | Portrait atlas, project illustrations, monogram, Inter Tight and its OFL license |
+| `assets/` | Portrait views, project art, monogram, Inter Tight and its OFL license |
 
-The portrait is a stylized waist-up interpretation of the supplied references. The geometry is generated at runtime from cross-sections of the head, neck, torso and sleeves, with relief for facial features. The front texture and the fit are specific to this viewing range. Replacing the portrait requires adjusting the profiles and eye coordinates. No source selfies are included.
+## How the animation works
 
-The WebGL renderer and its software fallback share the profiles. Moving the pointer only changes the gaze on Home. Hovering over the silhouette or tapping it changes the brows. Scrolling turns the upper body and head by different amounts, then 1,200 triangles converge into a rotating cube. Reduced motion follows the operating system setting.
+The waist-up character uses two stylized views fitted to a 3D surface made of horizontal rings. A software renderer projects and depth-tests the rings onto Canvas. The head turns from facing the camera to a right profile, while the torso starts at an angle. This is a view-specific portrait for a quarter turn. It has no full-body rig or back view. Replacing the textures also requires recalibrating the cross-sections and eye coordinates. No source selfies are included.
+
+The 300 scroll positions are inspired by [CANVAS-CODE](https://github.com/aadilkhan08/CANVAS-CODE). Frames are drawn locally as you scroll. The page eases toward the current scroll position for about 150 ms. The home pose tracks pointer movement with the pupils, then returns to centre. Hover and touch preserve the normal expression. In profile only the hair moves at rest.
+
+The shoulder, hair and opposite sleeve dissolve using a shared map of fragment release times. Each small triangle follows a repeatable path to a face of the cube. Scroll backwards to reverse the sequence. With reduced motion enabled, the page switches directly between resting poses.
 
 ## Project sources
 
@@ -34,8 +45,9 @@ The introduction and creative sections draw on [AatmikX](https://github.com/snad
 
 ## Browser checks
 
-- Move the mouse outside the portrait, stop, and then hover on the face. Toggle the sun or moon control and reload to check the saved outfit.
-- Scroll from Home to About in both directions. Confirm that the gaze stays forward once the body turns.
-- Scroll through the cube transition. Use the navigation, swipe, or press Left and Right to switch between Websites, Music and Gaming.
-- Open All projects, search for ThoughtFlow, and change categories. Open Games I built to check the Games filter.
+- Move the pointer over the face, then stop. The eyes should recenter without changing the expression. Toggle the theme and reload to check the saved outfit.
+- Scroll from Home to About, pause halfway, then reverse. At About the face should point fully right.
+- Scroll slowly past About and check that the shoulder breaks apart first. Follow the fragments into the rotating cube.
+- Use navigation, swipes or arrow keys to move between Websites, Music and Gaming.
+- Open All projects, search for ThoughtFlow and change categories. Open Games I built to check the Games filter.
 - Open Let’s talk and verify the email and social destinations. Use Escape to close an open dialog.

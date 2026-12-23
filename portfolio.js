@@ -108,17 +108,18 @@
     const light=root.dataset.theme==='light'
     $('.theme').setAttribute('aria-label','Switch to '+(light?'dark':'light')+' mode')
     $('.theme use').setAttribute('href',light?'#moon':'#sun')
-    $('meta[name=theme-color]').content=light?'#f3f3fb':'#07070d'
+    $('meta[name=theme-color]').content=light?'#f3f3fb':'#06060d'
   }
   theme()
   $('.theme').onclick=()=>{
     root.dataset.theme=root.dataset.theme==='light'?'dark':'light'
     try{localStorage.setItem('sp-theme',root.dataset.theme)}catch{}
     theme()
+    layout()
   }
   const sections=all('main section'),positions=[0,1,2.3,3.4,4.5]
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-  let step=0, current=-1, pending=false
+  let step=0, current=-1
   const setSection=i=>{
     if(i===current)return
     current=i
@@ -159,12 +160,13 @@
   })
 
   const stage=$('.stage'), title=$('h1'), actor=$('#actor'), track=$('.track'), show=$('#showcase'),
-    about=$('#about'), home=$('#home'), lines=all('.bio>*'), aura=$('.aura'), sky=$('#sky')
+    homeInfo=all('#home .intro,#home .explore'),bio=$('.bio'),
+    about=$('#about'), home=$('#home'), lines=all('.bio>*'), aura=$('.aura')
   // The track is tied to native scroll. No wheel events are intercepted.
   const clamp=x=>Math.min(1,Math.max(0,x))
   function smooth(a,b,p){const t=clamp((p-a)/(b-a)); return t*t*(3-2*t)}
   const mix=(a,b,t)=>a+(b-a)*t
-  let w,h,topY,aw,bioWidth,small,head
+  let w,h,topY,aw,bioWidth,small,head,homeEnd,bioEnd,progress=0
   const scene=window.createScene?.()
   function measure(){
     w=stage.clientWidth; h=stage.clientHeight
@@ -174,65 +176,79 @@
     title.style.fontSize=''
     const font=parseFloat(getComputedStyle(title).fontSize)
     title.style.fontSize=Math.min(font*(w*.91/title.offsetWidth),h*(small?.17:.256))+'px'
-    topY=title.offsetTop+title.offsetHeight*(small?.6:.56)
+    topY=title.offsetTop+title.offsetHeight*(small?.56:.34)
     aw=actor.offsetWidth
-    bioWidth=small?Math.min(w*.7,h*(w/h>=.75?.46:.57)):Math.min(w*.52,h*.78)
+    homeEnd=small?Math.min(h*.855,$('.intro').offsetTop+12):h*1.086
+    bioEnd=small?$('.bio').offsetTop-4:h*1.075
+    bioWidth=small?Math.min(w*.94,(bioEnd-head)*1.34):Math.min(w*.63,h*.98)
+    progress=scrollY/step||0
     scene?.resize(w,h)
     layout()
   }
   function layout(){
-    pending=false
-    const p=scrollY/step||0
-    const i=p<.51?0:p<1.86?1:p<2.85?2:p<3.95?3:4
+    const p=progress
+    const i=p<.51?0:p<1.94?1:p<2.85?2:p<3.95?3:4
     setSection(i)
     const t=reduce.matches?positions[i]:p
-    const turn=smooth(.05,.94,t), breakup=smooth(1.28,2.23,t)
-    const fade=1-smooth(.02,.55,t)
-    home.style.opacity=fade
-    title.style.transform='translate(-50%,'+(-100*(1-fade))+'%)'
-    const bioAlpha=smooth(.35,.85,t)*(1-smooth(1.26,1.69,t))
+    const frame=Math.round(clamp(t/2.3)*299)
+    const turn=smooth(4,118,frame)
+    const breakup=clamp((frame-159)/134)
+    const fade=1-smooth(.02,.41,t)
+    home.style.visibility=fade===0?'hidden':'visible'
+    title.style.opacity=fade
+    for(const el of homeInfo)el.style.opacity=fade
+    title.style.transform='translate(-50%,'+(-28*(1-fade))+'%)'
+    const bioAlpha=smooth(.32,.78,t)*(1-smooth(1.36,1.80,t))
     about.style.opacity=bioAlpha
+    bio.style.transform='translateY('+(-smooth(1.15,1.78,t)*15)+'px)'
     lines.forEach((el,j)=>{
       const u=smooth(.33+j*.055,.78+j*.046,t)
-      el.style.transform='translateY('+((1-u)*100-smooth(.97,1.65,t)*26)+'px)'
+      el.style.transform='translateY('+((1-u)*80)+'px)'
       el.style.opacity=u
     })
-    const x=mix(w*.5,small?w*.5:w*.25,turn)
-    const y=mix(topY,small?head+2:Math.max(head+10,h*.16),turn)
+    const x=mix(w*(small?.5:.516),small?w*.456:w*.235,turn)
+    const y=mix(topY,small?head+2:Math.max(head+8,h*.145),turn)
     const size=mix(aw,bioWidth,turn)
     actor.style.transform='translateX(-50%) translate('+(x-w/2)+'px,'+y+'px) scale('+size/aw+')'
     actor.style.top='0'
-    const fadeEnd=Math.min(y+size*1.32,mix(small?Math.min(h*.84,$('.intro').offsetTop+8):h*1.075,small?$('.bio').offsetTop-5:h*1.065,turn))
-    const end=(fadeEnd-y)/(size*4/3)*100
+    const fadeEnd=Math.min(y+size*1.236,mix(homeEnd,bioEnd,turn))
+    const end=(fadeEnd-y)/(size*1.25)*100
     actor.style.maskImage='linear-gradient(black '+(end-(small?20:16))+'%,transparent '+end+'%)'
-    actor.style.opacity=1-smooth(.025,.43,breakup)
-    aura.style.opacity=1-.67*breakup
-    sky.style.opacity=1-.91*turn
-    show.style.opacity=smooth(1.85,2.24,t)
+    actor.style.visibility=breakup>=.71?'hidden':'visible'
+    aura.style.opacity=(1-.73*breakup)*(root.dataset.theme==='light'?.53:1)
+    show.style.opacity=smooth(1.83,2.22,t)
     const slide=smooth(2.44,3.26,t)+smooth(3.54,4.36,t)
     track.style.transform='translate3d('+(-100*slide)+'%,0,0)'
-    scene?.pose({turn,slide,breakup,small,x,y,size,fadeEnd,head,reduce:reduce.matches})
+    scene?.pose({frame,turn,slide,breakup,small,x,y,size,fadeEnd,head,reduce:reduce.matches})
   }
   addEventListener('resize',measure)
   reduce.addEventListener('change',measure)
-  // If scrolling ends halfway through a transition, finish it. Positions
-  // inside each reading zone are left alone, including small touch scrolls.
-  let settleTimer, previousY=scrollY, forward=true
-  function settle(){
-    if(document.querySelector('dialog[open]')||reduce.matches||!step)return
-    const p=scrollY/step
-    const intervals=[[.22,.81],[1.36,2.18],[2.51,3.22],[3.61,4.32]]
-    const gap=intervals.findIndex(([a,b])=>p>a&&p<b)
-    if(gap<0)return
-    const to=gap+Number(forward)
-    window.scrollTo({top:step*positions[to],behavior:'smooth'})
+  // Keep each of the 300 canvas frames directly addressable by scrolling.
+  // Catch up over roughly 150 ms, then hold, even halfway through the turn.
+  let last=0, raf=0
+  function scrub(now){
+    const target=scrollY/step||0
+    const blend=1-Math.exp(-Math.min(last?now-last:17,70)/44)
+    last=now
+    progress=reduce.matches||Math.abs(target-progress)<.0006 ? target : mix(progress,target,blend)
+    layout()
+    raf=progress===target?0:requestAnimationFrame(scrub)
+    if(!raf)last=0
   }
+  let settleTimer,previousY=scrollY
   addEventListener('scroll',()=>{
-    if(!pending){pending=true;requestAnimationFrame(layout)}
-    if(scrollY!==previousY)forward=scrollY>previousY
-    previousY=scrollY
+    if(!raf)raf=requestAnimationFrame(scrub)
+    // Settle between horizontal pages only. Never pull the visitor away
+    // from a chosen frame during the portrait or fracture sequences.
     clearTimeout(settleTimer)
-    settleTimer=setTimeout(settle,380)
+    const p=scrollY/step,forward=scrollY>previousY
+    previousY=scrollY
+    const gap=p>2.5&&p<3.2?2:p>3.6&&p<4.3?3:0
+    if(gap&&!reduce.matches)settleTimer=setTimeout(()=>{
+      if(!document.querySelector('dialog[open]')){
+        window.scrollTo({top:positions[gap+Number(forward)]*step,behavior:'smooth'})
+      }
+    },430)
   },{passive:true})
   measure()
   document.fonts.ready.then(()=>{measure();if(location.hash)go(location.hash,false)})

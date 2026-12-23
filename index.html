@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sandipan Paul — Full Stack Developer &amp; Creator</title>
   <meta name="description" content="Sandipan Paul’s portfolio of interactive websites, AI projects, music and games. Explore Krishiveda, ThoughtFlow, QuestionFlow and AAX Music.">
-  <meta name="theme-color" content="#08080e">
+  <meta name="theme-color" content="#06060d">
   <link rel="icon" href="assets/sp.svg">
   <link rel="preload" href="assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/sandipan.webp" as="image">
+  <link rel="preload" href="assets/profile.webp" as="image">
   <script>try { if (localStorage.getItem('sp-theme') === 'light') document.documentElement.dataset.theme='light' } catch {}</script>
   <link rel="stylesheet" href="style.css">
+  <script defer src="avatar.js"></script>
   <script defer src="scene.js"></script>
   <script defer src="portfolio.js"></script>
 </head>
@@ -47,7 +49,6 @@
   <main>
     <div class="stage">
       <div class="aura"></div>
-      <canvas id="sky" aria-hidden="true"></canvas>
       <section id="home" aria-label="Home">
         <h1>Sandipan Paul</h1>
         <div class="intro">
@@ -69,7 +70,7 @@
         </a>
       </section>
 
-      <div id="actor" role="img" aria-label="3D portrait of Sandipan Paul">
+      <div id="actor" role="img" aria-label="Stylized 3D game avatar of Sandipan Paul">
         <img id="portrait" src="assets/sandipan.webp" alt="" fetchpriority="high">
         <canvas id="model"></canvas>
       </div>
